@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { SERVICES, SITE_CONFIG } from "@/data/site-config";
+import { primaryButton } from "./ui";
 
 const BUDGET_RANGES = [
   "Not sure yet",
@@ -13,7 +14,7 @@ const BUDGET_RANGES = [
 ];
 
 const inputClass =
-  "w-full rounded-md border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-950 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-950";
+  "w-full rounded-md border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black outline-none transition-colors placeholder:text-neutral-400 focus:border-black";
 
 interface ContactSectionProps {
   preselectedService?: string;
@@ -88,27 +89,26 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
+    <section id="contact" className="bg-black py-20 text-white sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-16 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           {/* Details */}
-          <div className="md:col-span-5">
-            <p className="text-sm font-medium text-neutral-500">Contact</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl sm:leading-[1.15]">
+          <div className="min-w-0 lg:col-span-5">
+            <h2 className="text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-white sm:text-5xl">
               Let&apos;s talk about your project.
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-600">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-neutral-400">
               Share your goals, timeline, or technical problem. You&apos;ll get a clear recommendation
               and estimate within one business day.
             </p>
 
-            <dl className="mt-12 space-y-6">
+            <dl className="mt-12 space-y-6 border-t border-neutral-800 pt-8">
               <div>
                 <dt className="text-sm text-neutral-500">Email</dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-base font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950"
+                    className="break-all text-base font-medium text-white underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-white"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -116,7 +116,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs text-neutral-500 transition-colors hover:text-neutral-950"
+                    className="inline-flex cursor-pointer items-center gap-1 text-xs text-neutral-400 transition-colors hover:text-white"
                   >
                     {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     {copiedEmail ? "Copied" : "Copy"}
@@ -128,7 +128,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <dd className="mt-1">
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="text-base font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950"
+                    className="break-all text-base font-medium text-white underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-white"
                   >
                     {SITE_CONFIG.phoneDisplay}
                   </a>
@@ -136,20 +136,20 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               </div>
               <div>
                 <dt className="text-sm text-neutral-500">Location</dt>
-                <dd className="mt-1 text-base text-neutral-950">{SITE_CONFIG.location}</dd>
+                <dd className="mt-1 text-base text-white">{SITE_CONFIG.location}</dd>
               </div>
               <div>
                 <dt className="text-sm text-neutral-500">Hours</dt>
-                <dd className="mt-1 text-base text-neutral-950">{SITE_CONFIG.availability}</dd>
+                <dd className="mt-1 text-base text-white">{SITE_CONFIG.availability}</dd>
               </div>
             </dl>
           </div>
 
           {/* Form */}
-          <div className="md:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="rounded-lg border border-neutral-200 p-6 sm:p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate className="rounded-lg bg-white p-6 text-black sm:p-8">
               <fieldset>
-                <legend className="text-sm font-medium text-neutral-950">What can I help with?</legend>
+                <legend className="text-sm font-medium text-black">What can I help with?</legend>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {SERVICES.map((service) => {
                     const checked = selectedServices.includes(service.shortTitle);
@@ -162,7 +162,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleService(service.shortTitle)}
-                          className="h-4 w-4 cursor-pointer rounded border-neutral-300 accent-neutral-600"
+                          className="h-4 w-4 cursor-pointer rounded border-neutral-300 accent-black"
                         />
                         {service.shortTitle}
                       </label>
@@ -173,7 +173,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-neutral-950">
+                  <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-black">
                     Name
                   </label>
                   <input
@@ -187,7 +187,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-neutral-950">
+                  <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-black">
                     Email
                   </label>
                   <input
@@ -201,7 +201,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-company" className="mb-1.5 block text-sm font-medium text-neutral-950">
+                  <label htmlFor="contact-company" className="mb-1.5 block text-sm font-medium text-black">
                     Company <span className="font-normal text-neutral-400">(optional)</span>
                   </label>
                   <input
@@ -214,7 +214,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-budget" className="mb-1.5 block text-sm font-medium text-neutral-950">
+                  <label htmlFor="contact-budget" className="mb-1.5 block text-sm font-medium text-black">
                     Budget
                   </label>
                   <select
@@ -233,7 +233,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               </div>
 
               <div className="mt-5">
-                <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-neutral-950">
+                <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-black">
                   Project details
                 </label>
                 <textarea
@@ -262,14 +262,14 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-neutral-950 px-5 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className={`${primaryButton} cursor-pointer`}
                 >
                   {status === "submitting" ? "Sending..." : "Send message"}
                   {status !== "submitting" && <ArrowRight className="h-4 w-4" />}
                 </button>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-sm text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-950"
+                  className="text-sm text-neutral-500 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-black"
                 >
                   Or email me directly
                 </a>

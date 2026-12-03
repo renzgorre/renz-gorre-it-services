@@ -10,13 +10,13 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-const linkClass = "text-sm text-neutral-500 transition-colors hover:text-neutral-950";
+const linkClass = "text-sm text-neutral-600 transition-colors hover:text-black";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-neutral-200">
+    <footer className="bg-stone">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
@@ -28,12 +28,12 @@ export function Footer() {
               <a href={SITE_CONFIG.phoneHref} className={`block ${linkClass}`}>
                 {SITE_CONFIG.phoneDisplay}
               </a>
-              <p className="text-sm text-neutral-500">{SITE_CONFIG.location}</p>
+              <p className="text-sm text-neutral-600">{SITE_CONFIG.location}</p>
             </div>
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-sm font-medium text-neutral-950">Navigate</h4>
+            <h4 className="text-sm font-medium text-black">Navigate</h4>
             <ul className="mt-4 space-y-2.5">
               {NAV.map((link) => (
                 <li key={link.href}>
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-sm font-medium text-neutral-950">Services</h4>
+            <h4 className="text-sm font-medium text-black">Services</h4>
             <ul className="mt-4 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -59,7 +59,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-sm font-medium text-neutral-950">Projects</h4>
+            <h4 className="text-sm font-medium text-black">Projects</h4>
             <ul className="mt-4 space-y-2.5">
               {PROJECTS.map((project) => (
                 <li key={project.id}>
@@ -72,7 +72,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-neutral-200 pt-8 text-sm text-neutral-500">
+        <div className="mt-16 border-t border-black/10 pt-8 text-sm text-neutral-600">
           © {year} {SITE_CONFIG.companyName}
         </div>
       </div>

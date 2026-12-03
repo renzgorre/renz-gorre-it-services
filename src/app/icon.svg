@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="3"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-1" fill="#0A0A0A">RG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <!-- The RG mark from LogoMark (src/components/Navbar.tsx), white on a black tile so it reads on any tab bar -->
+  <rect width="140" height="140" rx="32" fill="#0a0a0a"/>
+  <g transform="translate(18 40)">
+    <path d="M12 12H22A6 6 0 0 1 22 24H12Z" fill="#ef7d45"/>
+    <rect width="12" height="60" fill="#ffffff"/>
+    <path d="M6 6H22A12 12 0 0 1 22 30H6" fill="none" stroke="#ffffff" stroke-width="12"/>
+    <path d="M25 28L37 28L52 60L40 60Z" fill="#ffffff"/>
+    <path d="M98 16A10 10 0 0 0 88 6H74A10 10 0 0 0 64 16V44A10 10 0 0 0 74 54H88A10 10 0 0 0 98 44V30" fill="none" stroke="#ffffff" stroke-width="12"/>
+    <rect x="80" y="30" width="13" height="12" fill="#ef7d45"/>
+  </g>
 </svg>

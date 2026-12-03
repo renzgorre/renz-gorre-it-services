@@ -148,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
       "Gradebook supporting DLSU, UP, Ateneo, and UST grading scales with a what-if mode",
       "Classmates take shared quizzes without creating an account",
     ],
-    screenshotDesktop: "/projects/sagot-desktop.jpg",
+    screenshotDesktop: "/projects/sagot-quiz-desktop.jpg",
     screenshotMobile: "/projects/sagot-mobile.jpg",
   },
   {
@@ -166,8 +166,26 @@ export const PROJECTS: ProjectItem[] = [
       "Google, Microsoft, and username sign-in",
       "English and Spanish interface",
     ],
-    screenshotDesktop: "/projects/equipo-desktop.jpg",
+    screenshotDesktop: "/projects/amarra-desktop.jpg",
     screenshotMobile: "/projects/equipo-mobile.jpg",
+  },
+  {
+    id: "leadforearth",
+    title: "LEADForEarth",
+    category: "Website",
+    url: "https://leadforearth.org",
+    domain: "leadforearth.org",
+    tagline: "Environmental campaign for Lasallian schools across East Asia.",
+    description:
+      "The campaign website of the Lasallian East Asia District. Each school picks its own environmental action, posts it under #LEADforEarth, and submits a report through the site, so every campus's work is recorded in one place.",
+    highlights: [
+      "Standardized report submissions from each participating school",
+      "Community page of institutions, reports, and people reached, filterable by country",
+      "Official campaign guidelines with a downloadable PDF",
+      "Language switcher for the district's eight languages, plus dark mode",
+    ],
+    screenshotDesktop: "/projects/leadforearth-desktop.jpg",
+    screenshotMobile: "/projects/leadforearth-mobile.jpg",
   },
   {
     id: "katha",
