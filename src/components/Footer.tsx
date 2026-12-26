@@ -10,13 +10,13 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-const linkClass = "text-sm text-neutral-600 transition-colors hover:text-black";
+const linkClass = "text-sm text-fg/75 transition-colors hover:text-fg";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-stone">
+    <footer className="border-t border-fg/15 bg-page">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
@@ -28,12 +28,12 @@ export function Footer() {
               <a href={SITE_CONFIG.phoneHref} className={`block ${linkClass}`}>
                 {SITE_CONFIG.phoneDisplay}
               </a>
-              <p className="text-sm text-neutral-600">{SITE_CONFIG.location}</p>
+              <p className="text-sm text-fg/75">{SITE_CONFIG.location}</p>
             </div>
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-sm font-medium text-black">Navigate</h4>
+            <h2 className="text-sm font-medium text-fg">Navigate</h2>
             <ul className="mt-4 space-y-2.5">
               {NAV.map((link) => (
                 <li key={link.href}>
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-sm font-medium text-black">Services</h4>
+            <h2 className="text-sm font-medium text-fg">Services</h2>
             <ul className="mt-4 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -59,12 +59,12 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-sm font-medium text-black">Projects</h4>
+            <h2 className="text-sm font-medium text-fg">Projects</h2>
             <ul className="mt-4 space-y-2.5">
               {PROJECTS.map((project) => (
                 <li key={project.id}>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    {project.title}
+                  <a href={`#work-${project.id}`} className={linkClass}>
+                    {project.shortTitle ?? project.title}
                   </a>
                 </li>
               ))}
@@ -72,7 +72,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-black/10 pt-8 text-sm text-neutral-600">
+        <div className="mt-16 border-t border-fg/15 pt-8 text-sm text-fg/75">
           © {year} {SITE_CONFIG.companyName}
         </div>
       </div>

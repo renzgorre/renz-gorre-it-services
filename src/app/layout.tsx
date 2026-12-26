@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
 
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
+const mona = Mona_Sans({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.companyName} | Web Development, Software & IT Solutions`,
-  description: SITE_CONFIG.heroDescription,
-  keywords: [
-    "Renz Gorre Information Technology Services",
-    "Web Development",
-    "Custom Software",
-    "IT Consulting",
-    "E-Commerce Development",
-    "Next.js Developer",
-    "Website Portfolio",
-  ],
+  title: SITE_CONFIG.searchTitle,
+  description: SITE_CONFIG.searchDescription,
+  metadataBase: new URL(SITE_CONFIG.url),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: SITE_CONFIG.companyName,
-    description: SITE_CONFIG.tagline,
+    title: SITE_CONFIG.tagline,
+    description: SITE_CONFIG.searchDescription,
+    siteName: SITE_CONFIG.companyName,
     type: "website",
+    locale: "en_PH",
+    url: "/",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -34,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={schibsted.variable}>
-      <body className="bg-white text-black antialiased">{children}</body>
+    <html lang="en-PH" className={mona.variable}>
+      <body className="bg-page text-fg antialiased">{children}</body>
     </html>
   );
 }

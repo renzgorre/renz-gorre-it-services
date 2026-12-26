@@ -2,44 +2,85 @@
 
 /* ==========================================================================
    Renz Gorre Information Technology Services
-   Black text on soft section tints, one tint per section
+   Cobalt, white, and one orange-red. One field of points runs behind
+   the whole page (ParticleField.tsx); everything in front of it stays quiet.
    ========================================================================== */
 
 @theme inline {
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Section backgrounds: same lightness, different hue, so neighbours read as separate bands */
-  --color-cream: #f7f1e6;
-  --color-sky: #e8f0fb;
-  --color-sage: #eaf2e8;
-  --color-peach: #fcede2;
-  --color-lilac: #efecfa;
-  --color-mint: #e4f3f1;
-  --color-stone: #efede8;
+  --color-page: var(--page);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-on-accent: var(--on-accent);
+  --color-ink: #16202c;
 }
 
+/* Surfaces, text, accent, and the colours of the point field */
 :root {
-  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 250ms;
-  --duration-very-slow: 500ms;
+  color-scheme: dark;
+  --page: #0a1a9c;
+  --fg: #ffffff;
+  --accent: #ff5a2b;
+  --accent-light: #ff7d57;
+  --on-accent: #1d0a04;
+  --point: #7f9bff;
+  --point-lit: #ffffff;
+  --point-face: #8fa8ff;
+  --point-edge: #ffffff;
+}
+
+/* Cards change the same variables, so whatever is placed inside one follows its colours */
+.card-white {
+  color-scheme: light;
+  --page: #ffffff;
+  --fg: #111a52;
+  background: var(--page);
+  color: var(--fg);
+}
+
+.card-accent {
+  color-scheme: light;
+  --page: #ff5a2b;
+  --fg: #1d0a04;
+  --accent: #0a1a9c;
+  --accent-light: #1b30c9;
+  --on-accent: #ffffff;
+  background: var(--page);
+  color: var(--fg);
+}
+
+.card-cobalt {
+  color-scheme: dark;
+  --page: #0a1a9c;
+  --fg: #ffffff;
+  background: var(--page);
+  color: var(--fg);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem; /* keep anchored headings clear of the sticky nav */
-  color-scheme: light;
+  scroll-padding-top: 5rem; /* keep anchored headings clear of the sticky nav */
 }
 
 body {
-  background-color: #ffffff;
-  color: #000000;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
+/* Headings use the wide cut of the same typeface */
+h1,
+h2,
+h3,
+h4,
+dt {
+  font-stretch: 114%;
+}
+
 ::selection {
-  background: #000000;
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* Visible keyboard focus everywhere; inputs draw their own border state */
@@ -49,100 +90,115 @@ body {
   border-radius: 2px;
 }
 
-input:focus-visible,
+input:not([type="checkbox"]):focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
 }
 
-/* Quiet entrance for hero copy */
-@keyframes fadeUp {
+/* Logo: the three pieces slide in from the edges of the mark */
+@keyframes mark-stem {
   from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes mark-bowl {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mark-leg {
+  from {
+    transform: translate(-20px, -20px);
     opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp var(--duration-very-slow) var(--ease-smooth-out) both;
+.brand .mark-stem {
+  animation: mark-stem 600ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
 }
 
-.animate-fade-up-1 {
-  animation: fadeUp var(--duration-very-slow) var(--ease-smooth-out) 80ms both;
+.brand .mark-bowl {
+  animation: mark-bowl 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
 }
 
-.animate-fade-up-2 {
-  animation: fadeUp var(--duration-very-slow) var(--ease-smooth-out) 160ms both;
+.brand .mark-leg {
+  animation: mark-leg 500ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both;
 }
 
-/* Hero: headline words rise out of their own clip box */
-@keyframes wordUp {
+/* A second name for the same movement restarts it on hover */
+@keyframes mark-leg-again {
   from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: translateY(0);
+    transform: translate(-20px, -20px);
+    opacity: 0;
   }
 }
 
-.animate-word {
-  animation: wordUp 800ms var(--ease-smooth-out) both;
+@media (hover: hover) {
+  .brand:hover .mark-leg {
+    animation: mark-leg-again 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
-/* Hero: marker sweeps in under the last words of the headline */
-@keyframes markIn {
+/* Services: the finished website swings round to face the reader as it scrolls in */
+@keyframes stand-up {
   from {
-    transform: scaleX(0);
+    transform: perspective(1400px) rotateY(-34deg) rotateX(14deg) scale(0.86);
   }
   to {
-    transform: scaleX(1);
+    transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
   }
 }
 
-.animate-mark {
-  transform-origin: left;
-  animation: markIn 700ms var(--ease-smooth-out) both;
+.stand-up {
+  transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
 }
 
-/* Hero: the project on show bobs gently */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
+@supports (animation-timeline: view()) {
+  .stand-up {
+    animation: stand-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
   }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+/* Process: the line runs through each step and lights it */
+.process-line {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 2.6s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
-/* Hero carousel: autoplay progress; duration is set inline */
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+.process-step {
+  background: var(--color-page);
+  transition:
+    background-color 250ms ease-out,
+    box-shadow 600ms ease-out;
 }
 
-.animate-progress {
-  transform-origin: left;
-  animation: progress 6s linear both;
+.process[data-arrived="true"] .process-line {
+  transform: none;
+}
+
+.process[data-arrived="true"] .process-step {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* Work: panels stack, only where a whole panel fits on screen */
+@media (min-width: 1024px) and (min-height: 780px) {
+  .stack-card {
+    position: sticky;
+  }
 }
 
 /* Accordion */
 .accordion-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out);
+  transition: grid-template-rows 200ms ease-out;
 }
 
 .accordion-content[data-open="true"] {
@@ -157,19 +213,11 @@ textarea:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  /* No progress animation also means no autoplay: the carousel only moves when asked */
-  .animate-fade-up,
-  .animate-fade-up-1,
-  .animate-fade-up-2,
-  .animate-word,
-  .animate-mark,
-  .animate-float,
-  .animate-progress {
-    animation: none !important;
-  }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
   }
 }

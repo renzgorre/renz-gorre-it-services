@@ -11,40 +11,31 @@ const NAV_LINKS = [
   { label: "FAQ", href: "#faq" },
 ];
 
-const LOGO_ORANGE = "#ef7d45";
-
 /**
- * The RG mark, drawn on a 12-unit stroke: the R's counter and the G's crossbar are orange,
- * everything else takes the text colour so it works on light and dark backgrounds.
- * src/app/icon.svg is the same drawing in white on a black tile, for the browser tab.
+ * The R mark: stem, bowl and leg as three solid pieces with an even gap between them.
+ * One colour, taken from the text colour, so it works on light and dark backgrounds.
+ * The pieces slide together on load and again on hover (globals.css).
+ * src/app/icon.svg is the same drawing in white on a cobalt tile, for the browser tab.
  */
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 104 60" aria-hidden className={className}>
-      {/* R: orange counter, stem, bowl, and a leg that starts at the bowl's end */}
-      <path d="M12 12H22A6 6 0 0 1 22 24H12Z" fill={LOGO_ORANGE} />
-      <rect width="12" height="60" fill="currentColor" />
-      <path d="M6 6H22A12 12 0 0 1 22 30H6" fill="none" stroke="currentColor" strokeWidth="12" />
-      <path d="M25 28L37 28L52 60L40 60Z" fill="currentColor" />
-      {/* G: rounded square open at the upper right, orange crossbar attached to its right side */}
-      <path
-        d="M98 16A10 10 0 0 0 88 6H74A10 10 0 0 0 64 16V44A10 10 0 0 0 74 54H88A10 10 0 0 0 98 44V30"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="12"
-      />
-      <rect x="80" y="30" width="13" height="12" fill={LOGO_ORANGE} />
+    <svg viewBox="0 0 58 60" aria-hidden className={className}>
+      <g fill="currentColor">
+        <path className="mark-stem" d="M0 0H16V60H0Z" />
+        <path className="mark-bowl" d="M20 0H40A18 18 0 0 1 40 36H20Z" />
+        <path className="mark-leg" d="M20 40H38L58 60H40Z" />
+      </g>
     </svg>
   );
 }
 
 export function BrandLogo() {
   return (
-    <a href="#top" className="group flex items-center gap-2.5 text-black">
-      <LogoMark className="h-7 w-auto shrink-0" />
+    <a href="#top" className="brand flex items-center gap-3 text-fg">
+      <LogoMark className="h-10 w-auto shrink-0 text-fg sm:h-11" />
       <span className="flex flex-col leading-none">
-        <span className="text-base font-bold tracking-[-0.01em]">Renz Gorre</span>
-        <span className="mt-1 text-[11px] text-neutral-600">Information Technology Services</span>
+        <span className="text-xl font-bold tracking-[-0.02em] [font-stretch:114%] sm:text-2xl">Renz Gorre</span>
+        <span className="mt-1 text-[13px] text-fg/75 sm:text-[15px]">Information Technology Services</span>
       </span>
     </a>
   );
@@ -63,29 +54,29 @@ export function Navbar() {
 
   return (
     <header
-      // Blends into the hero at the top of the page, turns white once content scrolls under it
-      className={`sticky top-0 z-40 w-full border-b backdrop-blur-md transition-colors duration-200 ${
-        scrolled ? "border-neutral-200 bg-white/90" : "border-transparent bg-cream"
+      // The rule appears once content scrolls under the bar
+      className={`sticky top-0 z-40 w-full border-b bg-page transition-colors duration-200 ${
+        scrolled ? "border-fg/15" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         <BrandLogo />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-neutral-600 transition-colors hover:text-black"
+              className="text-[15px] text-fg/75 transition-colors hover:text-fg"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-md border border-black px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-light"
           >
-            Get in touch
+            Request a quote
           </a>
         </nav>
 
@@ -94,21 +85,21 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-black hover:bg-neutral-100 md:hidden"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-fg hover:bg-fg/15 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-neutral-200 bg-white px-6 py-4 md:hidden">
+        <div className="border-t border-fg/15 bg-page px-6 py-4 lg:hidden">
           <div className="flex flex-col">
             {[...NAV_LINKS, { label: "Contact", href: "#contact" }].map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-sm text-neutral-700 hover:text-black"
+                className="py-2.5 text-sm text-fg/80 hover:text-fg"
               >
                 {link.label}
               </a>

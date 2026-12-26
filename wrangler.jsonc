@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "renz-gorre-it-services",
+  "compatibility_date": "2026-12-01",
+  "main": "./worker/index.ts",
+  // `next build` writes the site to out/. Cloudflare serves those files itself; only /api/ runs the Worker.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [{ "pattern": "renzgorre.com", "custom_domain": true }],
+  // One public address only, so search engines never find a second copy
+  "workers_dev": false,
+  "preview_urls": false,
+  // Inquiries can only ever go to this address, which has to be verified under Email Routing
+  "send_email": [{ "name": "EMAIL", "destination_address": "the.renzgorre@gmail.com" }],
+  "observability": { "enabled": true }
+}

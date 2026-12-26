@@ -8,12 +8,14 @@ import { PortfolioShowcase } from "./PortfolioShowcase";
 import { AboutAndProcess } from "./AboutAndProcess";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
+import { ParticleField } from "./ParticleField";
 
 export function PortfolioApp() {
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="relative isolate min-h-screen">
+      <ParticleField />
       <Navbar />
       <main>
         <Hero />
