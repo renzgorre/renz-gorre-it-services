@@ -40,6 +40,7 @@ export function Track() {
   const path = usePathname();
 
   useEffect(() => {
+    if (path === "/admin") return;
     send("view", path);
     // The phone numbers on preview pages belong to the sample business, not to us
     if (path.startsWith("/preview/")) return;

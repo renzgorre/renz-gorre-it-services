@@ -21,7 +21,7 @@ export interface ProjectItem {
   highlights: [string, string, string];
   frontEnd: StackSide;
   backEnd: StackSide;
-  /** Built for an outside organization. These are shown straight after the opening of the homepage. */
+  /** Shown full width straight after the opening of the homepage. The first one is the largest. */
   featured?: boolean;
   /** The project's own brand colour, shown on its showcase card. */
   color: string;
@@ -45,6 +45,35 @@ export interface TestimonialItem {
 export const AMARRA_DEMO_URL = "https://equipo-07-efficient.vercel.app";
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "sagot",
+    title: "Sagot",
+    shortTitle: "Sagot",
+    category: "AI web application",
+    url: "https://sagot.app",
+    ctaLabel: "Visit sagot.app",
+    featured: true,
+    color: "#1d4ed8",
+    description:
+      "Our own study app, live and free for students. It turns uploaded notes and past papers into quizzes, flashcards, and timed practice tests, and keeps classes, deadlines, and grades in one place.",
+    highlights: [
+      "Generates AI quizzes, flashcards, and timed tests from uploaded notes",
+      "Syncs weekly schedules directly with Google and Apple Calendar",
+      "Instant link-based quiz sharing with no account required to take a test",
+    ],
+    frontEnd: {
+      summary: "Interactive quiz runner, flashcard deck, and schedule planner.",
+      tools: ["Next.js", "React", "TypeScript"],
+    },
+    backEnd: {
+      summary: "Processes uploaded documents, generates questions, and saves progress.",
+      tools: ["Next.js", "PostgreSQL", "Google Gemini", "Vercel Blob"],
+    },
+    // Existing product screenshot in /public/projects/sagot-desktop.jpg (or swap with /projects/sagot-quiz-desktop.jpg).
+    // TODO: Replace with an updated in-app workspace screenshot if desired; leave undefined to show the built-in placeholder frame.
+    screenshotDesktop: "/projects/sagot-desktop.jpg",
+    screenshotMobile: "/projects/sagot-mobile.jpg",
+  },
   {
     id: "celestique",
     title: "Celestique — Event Website & Seat Reservation System",
@@ -77,7 +106,6 @@ export const PROJECTS: ProjectItem[] = [
     category: "Organization website & reporting portal",
     url: "https://leadforearth.org",
     ctaLabel: "Visit leadforearth.org",
-    featured: true,
     color: "#165b37",
     description:
       "Regional campaign website and action-reporting portal built for the Lasallian East Asia District. Participating institutions read guidelines in eight languages and submit impact reports into one public community directory.",
@@ -122,34 +150,6 @@ export const PROJECTS: ProjectItem[] = [
     },
     screenshotDesktop: "/projects/amarra-desktop.jpg",
     screenshotMobile: "/projects/equipo-mobile.jpg",
-  },
-  {
-    id: "sagot",
-    title: "Sagot",
-    shortTitle: "Sagot",
-    category: "AI web application",
-    url: "https://sagot.app",
-    ctaLabel: "Visit sagot.app",
-    color: "#1d4ed8",
-    description:
-      "A live study web app that turns uploaded notes and past papers into interactive quizzes, flashcards, and timed practice tests. Users sync schedules to their calendars and share review sets via a single link with no sign-up required for recipients.",
-    highlights: [
-      "Generates AI quizzes, flashcards, and timed tests from uploaded notes",
-      "Syncs weekly schedules directly with Google and Apple Calendar",
-      "Instant link-based quiz sharing with no account required to take a test",
-    ],
-    frontEnd: {
-      summary: "Interactive quiz runner, flashcard deck, and schedule planner.",
-      tools: ["Next.js", "React", "TypeScript"],
-    },
-    backEnd: {
-      summary: "Processes uploaded documents, generates questions, and saves progress.",
-      tools: ["Next.js", "PostgreSQL", "Google Gemini", "Vercel Blob"],
-    },
-    // Existing product screenshot in /public/projects/sagot-desktop.jpg (or swap with /projects/sagot-quiz-desktop.jpg).
-    // TODO: Replace with an updated in-app workspace screenshot if desired; leave undefined to show the built-in placeholder frame.
-    screenshotDesktop: "/projects/sagot-desktop.jpg",
-    screenshotMobile: "/projects/sagot-mobile.jpg",
   },
   {
     id: "solis-dental",

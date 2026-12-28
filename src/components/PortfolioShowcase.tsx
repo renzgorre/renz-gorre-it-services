@@ -15,7 +15,8 @@ function StackColumn({ label, side }: { label: string; side: StackSide }) {
   );
 }
 
-function ProjectCard({ project }: { project: ProjectItem }) {
+/** `wide` puts the screenshots beside the copy on large screens. `lead` also gives the project a larger name. */
+function ProjectCard({ project, wide = false, lead = false }: { project: ProjectItem; wide?: boolean; lead?: boolean }) {
   const isInternalLink = Boolean(project.url?.startsWith("/"));
   const PreviewWrapper = project.url ? "a" : "div";
   const linkProps = project.url
@@ -24,14 +25,24 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       : { href: project.url, target: "_blank", rel: "noopener noreferrer" }
     : {};
 
+  const stack = (
+    <dl className="mt-6 hidden gap-3 sm:grid sm:grid-cols-2">
+      <StackColumn label="Front end" side={project.frontEnd} />
+      <StackColumn label="Back end" side={project.backEnd} />
+    </dl>
+  );
+
   return (
     <article
       id={`work-${project.id}`}
-      className="flex flex-col overflow-hidden rounded-2xl border border-white/25 text-white shadow-[0_14px_34px_rgba(3,9,46,0.28)]"
+      className={`flex flex-col ${wide ? "lg:grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""} overflow-hidden rounded-2xl border border-white/25 text-white shadow-[0_14px_34px_rgba(3,9,46,0.28)]`}
       style={{ backgroundColor: project.color }}
     >
-      {/* Top-mounted UI preview frame (always above title and description) */}
-      <div className="border-b border-white/15 bg-black/20 p-4 sm:p-6">
+      <div
+        className={`border-b border-white/15 bg-black/20 p-4 sm:p-6 ${
+          wide ? "lg:flex lg:flex-col lg:justify-center lg:border-r lg:border-b-0 lg:p-8" : ""
+        }`}
+      >
         <PreviewWrapper
           {...linkProps}
           {...(project.url ? { "aria-label": `Open ${project.title}` } : {})}
@@ -41,17 +52,24 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             <DeviceMockupStage project={project} />
           </div>
         </PreviewWrapper>
+        {wide && stack}
       </div>
 
       {/* Copy & outcomes */}
-      <div className="flex flex-1 flex-col p-6 sm:p-8">
+      <div className={`flex flex-1 flex-col p-6 sm:p-8 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
             {project.category}
           </span>
         </div>
 
-        <h3 className="mt-4 text-2xl leading-[1.14] font-bold tracking-[-0.025em] text-balance sm:text-3xl">
+        <h3
+          className={`mt-4 font-bold text-balance ${
+            lead
+              ? "text-5xl leading-none tracking-[-0.04em] sm:text-7xl"
+              : "text-2xl leading-[1.14] tracking-[-0.025em] sm:text-3xl"
+          }`}
+        >
           {project.title}
         </h3>
 
@@ -63,13 +81,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           ))}
         </ul>
 
-        <dl className="mt-6 hidden gap-3 sm:grid sm:grid-cols-2">
-          <StackColumn label="Front end" side={project.frontEnd} />
-          <StackColumn label="Back end" side={project.backEnd} />
-        </dl>
+        {!wide && stack}
 
         {project.url && (
-          <div className="mt-auto pt-6">
+          <div className={wide ? "pt-8" : "mt-auto pt-6"}>
             <a
               {...linkProps}
               className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white/90"
@@ -84,7 +99,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   );
 }
 
-/** Work for outside organizations, shown straight after the opening so proof comes before the pitch. */
+/** The main projects, shown straight after the opening so proof comes before the pitch. */
 export function FeaturedWork() {
   return (
     <section id="portfolio" className="pt-8 pb-20 sm:pt-16 sm:pb-28">
@@ -92,12 +107,12 @@ export function FeaturedWork() {
         <div className="mx-auto max-w-6xl px-2 sm:px-6">
           <SectionHeader
             title="Built for real use"
-            description="A 250-seat event at City of Dreams Manila, and a campaign running across East Asia in eight languages."
+            description="Sagot, our own study app, and the seat booking for a 250-guest event at City of Dreams Manila."
           />
         </div>
-        <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-2">
-          {PROJECTS.filter((project) => project.featured).map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="mt-10 grid grid-cols-1 gap-7">
+          {PROJECTS.filter((project) => project.featured).map((project, i) => (
+            <ProjectCard key={project.id} project={project} wide lead={i === 0} />
           ))}
         </div>
       </div>
@@ -112,7 +127,7 @@ export function PortfolioShowcase() {
         <div className="mx-auto max-w-6xl px-2 sm:px-6">
           <SectionHeader
             title="More work"
-            description="Our own product, a working prototype, and a sample clinic site you can try."
+            description="A campaign site running across East Asia in eight languages, a working prototype, and a sample clinic site you can try."
           />
         </div>
 

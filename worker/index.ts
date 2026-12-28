@@ -1,34 +1,15 @@
 import { SITE_CONFIG } from "../src/data/site-config";
+import { cleanClient, openItems, showSums, sumUp, money } from "../src/data/clients";
+import { handleAdmin, keepInquiry } from "./admin";
+import { day, readJson, reply, SENDER, type Env } from "./shared";
 
 /**
  * Cloudflare serves the site itself. This Worker receives the contact forms and emails them to us,
- * keeps daily visit totals, and emails a summary of them every Monday (the cron in wrangler.jsonc).
+ * keeps daily visit totals, and emails a summary every Monday (the cron in wrangler.jsonc).
+ * worker/admin.ts holds the private part behind /admin.
  */
 
-interface Statement {
-  bind(...values: unknown[]): Statement;
-  run(): Promise<unknown>;
-  all<T>(): Promise<{ results: T[] }>;
-}
-
-interface Env {
-  EMAIL: {
-    send(message: {
-      to: string;
-      from: { email: string; name: string };
-      replyTo?: string;
-      subject: string;
-      text: string;
-    }): Promise<unknown>;
-  };
-  DB: { prepare(sql: string): Statement };
-}
-
-const SENDER = "website@renzgorre.com";
-const MAX_BODY = 20_000;
 const BOTS = /bot|crawl|spider|headless|preview|externalhit|lighthouse/i;
-
-const reply = (status: number, body: { ok: true } | { error: string }) => Response.json(body, { status });
 
 /** One line of trimmed text, cut to a sensible length. */
 const line = (value: unknown, max = 200) =>
@@ -43,9 +24,6 @@ const cleanPath = (value: unknown) => {
 };
 const cleanSource = (value: unknown) => line(value, 40).toLowerCase().replace(/[^a-z0-9._-]/g, "") || "direct";
 
-/** The date in the Philippines, which has no daylight saving. */
-const day = (daysAgo = 0) => new Date(Date.now() + 8 * 3_600_000 - daysAgo * 86_400_000).toISOString().slice(0, 10);
-
 /** Counting must never get in the way of a visitor or an inquiry, so a failure is only logged. */
 async function count(env: Env, name: "view" | "contact" | "inquiry", path: string, source: string) {
   try {
@@ -56,16 +34,6 @@ async function count(env: Env, name: "view" | "contact" | "inquiry", path: strin
       .run();
   } catch (error) {
     console.error("Not counted:", error);
-  }
-}
-
-async function readJson(request: Request): Promise<Record<string, unknown> | Response> {
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return reply(413, { error: "That message is too long. Please shorten it or email us." });
-  try {
-    return Object(JSON.parse(raw));
-  } catch {
-    return reply(400, { error: "We could not read that message. Please try again." });
   }
 }
 
@@ -96,7 +64,11 @@ async function receiveInquiry(request: Request, env: Env) {
   const services = Array.isArray(body.services) ? body.services.map((s) => line(s, 60)).filter(Boolean) : [];
   const path = cleanPath(body.path);
   const source = cleanSource(body.source);
+  const company = line(body.company);
+  const budget = line(body.budget, 60);
+  const needs = services.join(", ");
 
+  await keepInquiry(env, { name, contact, company, needs, budget, message, path, source });
   try {
     await env.EMAIL.send({
       to: SITE_CONFIG.inbox,
@@ -106,9 +78,9 @@ async function receiveInquiry(request: Request, env: Env) {
       text: [
         `Name: ${name}`,
         `Contact: ${contact}`,
-        `Company: ${line(body.company) || "Not given"}`,
-        `Needs: ${services.join(", ") || "Not given"}`,
-        `Budget: ${line(body.budget, 60) || "Not given"}`,
+        `Company: ${company || "Not given"}`,
+        `Needs: ${needs || "Not given"}`,
+        `Budget: ${budget || "Not given"}`,
         `Sent from: ${path} (came from ${source})`,
         "",
         message,
@@ -143,12 +115,29 @@ async function sendWeeklySummary(env: Env) {
   const list = (rows: { label: string; total: number }[]) =>
     rows.length ? rows.map((row) => `  ${row.total}  ${row.label}`).join("\n") : "  None";
 
+  const rows = await env.DB.prepare("SELECT id, data FROM clients").all<{ id: string; data: string }>();
+  const open = openItems(rows.results.map((row) => ({ ...cleanClient(JSON.parse(row.data)), id: row.id })));
+  const due = open.filter((item) => item.due && item.due <= day(-6));
+  const late = due.filter((item) => item.due < day());
+  const describe = (items: typeof due) =>
+    items.length
+      ? items.map((i) => `  ${i.due}  ${i.client.name}: ${i.what}${i.amount ? `, ${money(i.amount, i.cur)}` : ""}`).join("\n")
+      : "  None";
+
   await env.EMAIL.send({
     to: SITE_CONFIG.inbox,
-    from: { email: SENDER, name: "Website summary" },
-    subject: `Website last week: ${total("view")} page views, ${total("inquiry")} inquiries`,
+    from: { email: SENDER, name: "Weekly summary" },
+    subject: `This week: ${showSums(sumUp(due))} to collect, ${total("inquiry")} inquiries last week`,
     text: [
-      `${from} to ${to}`,
+      "Late:",
+      describe(late),
+      "",
+      "Due this week:",
+      describe(due.filter((item) => item.due >= day())),
+      "",
+      `${SITE_CONFIG.url}/admin`,
+      "",
+      `Website, ${from} to ${to}`,
       "",
       `Page views: ${total("view")}`,
       `Taps on phone, email or chat: ${total("contact")}`,
@@ -169,6 +158,7 @@ async function sendWeeklySummary(env: Env) {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/admin/")) return handleAdmin(request, env);
     const receive = { "/api/contact": receiveInquiry, "/api/event": receiveEvent }[pathname];
     if (!receive) return reply(404, { error: "Not found." });
     if (request.method !== "POST") return reply(405, { error: "Use POST." });
