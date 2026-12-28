@@ -221,3 +221,26 @@ textarea:focus-visible {
     animation: none !important;
   }
 }
+
+/* Clean print / Save as PDF layout for interactive proposals (/p/[slug]) */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body,
+  .proposal-shell {
+    background: #ffffff !important;
+    color: #111a52 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .proposal-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

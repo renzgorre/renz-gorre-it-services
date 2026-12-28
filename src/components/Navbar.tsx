@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
+  { label: "Packages", href: "#packages" },
   { label: "Work", href: "#portfolio" },
-  { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "For Agencies", href: "/agency-partners" },
 ];
 
 /**
@@ -29,15 +30,21 @@ export function LogoMark({ className = "" }: { className?: string }) {
   );
 }
 
-export function BrandLogo() {
+export function BrandLogo({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
   return (
-    <a href="#top" className="brand flex items-center gap-3 text-fg">
-      <LogoMark className="h-10 w-auto shrink-0 text-fg sm:h-11" />
+    <Link href="/#top" className="brand flex items-center gap-3 text-fg">
+      <LogoMark className="h-9 w-auto shrink-0 text-fg sm:h-11" />
       <span className="flex flex-col leading-none">
         <span className="text-xl font-bold tracking-[-0.02em] [font-stretch:114%] sm:text-2xl">Renz Gorre</span>
-        <span className="mt-1 text-[13px] text-fg/75 sm:text-[15px]">Information Technology Services</span>
+        <span
+          className={`mt-1 text-[13px] text-fg/75 sm:text-[15px] ${
+            compactOnMobile ? "hidden sm:block" : ""
+          }`}
+        >
+          Information Technology Services
+        </span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -60,7 +67,7 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-        <BrandLogo />
+        <BrandLogo compactOnMobile />
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
@@ -80,15 +87,23 @@ export function Navbar() {
           </a>
         </nav>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <a
+          href="#contact"
+          className="rounded-md bg-accent px-3 py-2 text-sm font-medium whitespace-nowrap text-on-accent transition-colors hover:bg-accent-light"
+        >
+          Get a quote
+        </a>
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-fg hover:bg-fg/15 lg:hidden"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-fg hover:bg-fg/15"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
+        </div>
       </div>
 
       {mobileOpen && (

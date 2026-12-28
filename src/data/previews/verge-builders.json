@@ -1,0 +1,70 @@
+{
+  "slug": "verge-builders",
+  "businessName": "Verge Builders & Fit-Out Co.",
+  "industry": "contractor",
+  "tagline": "On-schedule residential renovations and commercial fit-outs with itemized fixed quotes.",
+  "subheadline": "We handle architectural millwork, kitchen and bath remodels, and turnkey retail or office spaces—managed by a dedicated site engineer from permit review to handover.",
+  "brandColors": {
+    "primary": "#1e293b",
+    "accent": "#d97706",
+    "surface": "#f8fafc"
+  },
+  "location": "Unit 12B, Industrial Park South, Makati / Metro Service Area",
+  "phone": "+63 2 8555 0148",
+  "email": "estimates@vergebuilders.example",
+  "hours": "Mon–Sat · 8:00 AM – 6:00 PM",
+  "ctaLabel": "Request a Free Estimate",
+  "isConceptDemo": true,
+  "trustStats": [
+    { "value": "Fixed BOQ", "label": "Itemized bill of quantities" },
+    { "value": "Weekly", "label": "Photo & milestone site logs" },
+    { "value": "12-month", "label": "Workmanship warranty" }
+  ],
+  "services": [
+    {
+      "title": "Full Condominium & Home Renovation",
+      "description": "Layout reconfiguration, flooring, lighting, and custom cabinetry managed end-to-end including building permits.",
+      "startingPrice": "Site visit & BOQ"
+    },
+    {
+      "title": "Commercial Office & Retail Fit-Out",
+      "description": "Code-compliant MEPF coordination, acoustic partitions, storefront glazing, and fast-track handover.",
+      "startingPrice": "From $450 / sqm"
+    },
+    {
+      "title": "Kitchen & Bathroom Remodeling",
+      "description": "Waterproofing, quartz countertops, moisture-resistant joinery, and upgraded plumbing and electrical lines.",
+      "startingPrice": "From $6,500"
+    },
+    {
+      "title": "Custom Architectural Millwork",
+      "description": "Shop-fabricated wardrobes, reception desks, and wall paneling installed cleanly with minimal site dust.",
+      "startingPrice": "Custom quoted"
+    },
+    {
+      "title": "Structural Repairs & Waterproofing",
+      "description": "Roof deck membranes, balcony leak remediation, concrete spalling repair, and electrical load upgrades.",
+      "startingPrice": "Inspection included"
+    },
+    {
+      "title": "Pre-Lease & Pre-Purchase Site Assessment",
+      "description": "On-site walk-through with an estimator so you know true fit-out costs before signing a lease or deed.",
+      "startingPrice": "Complimentary with build"
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Send floor plan or book a site walk",
+      "description": "Share your space size, target move-in date, and rough photos or drawings using the estimate form."
+    },
+    {
+      "title": "Review itemized scope & schedule",
+      "description": "Receive a line-by-line bill of quantities, material specs, and week-by-week construction calendar."
+    },
+    {
+      "title": "Tracked build & snag-free turnover",
+      "description": "Your site engineer sends weekly photo updates through final punch-list inspection and warranty handover."
+    }
+  ],
+  "testimonials": []
+}

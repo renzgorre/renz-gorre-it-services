@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { Services } from "./Services";
-import { PortfolioShowcase } from "./PortfolioShowcase";
+import { FeaturedWork, PortfolioShowcase } from "./PortfolioShowcase";
 import { AboutAndProcess } from "./AboutAndProcess";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
@@ -19,6 +19,7 @@ export function PortfolioApp() {
       <Navbar />
       <main>
         <Hero />
+        <FeaturedWork />
         <Services onSelectService={setSelectedService} />
         <PortfolioShowcase />
         <AboutAndProcess />

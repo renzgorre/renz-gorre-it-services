@@ -1,0 +1,70 @@
+{
+  "slug": "solis-dental",
+  "businessName": "Solis Dental & Aesthetic Studio",
+  "industry": "clinic",
+  "tagline": "Gentle, modern dental care with transparent pricing and same-week appointments.",
+  "subheadline": "From routine check-ups and Airflow cleaning to whitening and ceramic veneers, our clinical team makes every visit calm, unhurried, and clearly explained before treatment begins.",
+  "brandColors": {
+    "primary": "#0f766e",
+    "accent": "#0d9488",
+    "surface": "#f4fbfa"
+  },
+  "location": "Suite 402, Meridian Medical Plaza, Bonifacio High Street",
+  "phone": "+63 2 8555 0194",
+  "email": "care@solisdental.example",
+  "hours": "Mon–Sat · 9:00 AM – 6:30 PM",
+  "ctaLabel": "Book an Appointment",
+  "isConceptDemo": true,
+  "trustStats": [
+    { "value": "15+ yrs", "label": "Combined clinical practice" },
+    { "value": "Same-week", "label": "New patient & urgent slots" },
+    { "value": "Upfront", "label": "Written treatment plans" }
+  ],
+  "services": [
+    {
+      "title": "Comprehensive Exam & Digital X-Ray",
+      "description": "Full oral health check, low-radiation digital imaging, and a clear chairside walkthrough of your options.",
+      "startingPrice": "From $45"
+    },
+    {
+      "title": "Guided Biofilm & Airflow Cleaning",
+      "description": "Warm-water stain and plaque removal designed for sensitive teeth and gums without harsh scraping.",
+      "startingPrice": "From $65"
+    },
+    {
+      "title": "In-Clinic Laser Teeth Whitening",
+      "description": "Single-visit enamel-safe brightening with desensitizing care and custom take-home touch-up trays.",
+      "startingPrice": "From $240"
+    },
+    {
+      "title": "Tooth-Colored Restorations & Bonding",
+      "description": "Natural composite fillings and edge repairs matched seamlessly to your surrounding enamel shade.",
+      "startingPrice": "From $70"
+    },
+    {
+      "title": "Custom Ceramic Veneers & Crowns",
+      "description": "Digital smile preview and precision lab-crafted porcelain restorations built for long-term bite comfort.",
+      "startingPrice": "Consultation required"
+    },
+    {
+      "title": "Clear Aligner Orthodontics",
+      "description": "3D digital scan and removable clear aligners with monthly progress checks—no metal brackets.",
+      "startingPrice": "Installment plans available"
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Pick a preferred day online",
+      "description": "Choose your treatment or check-up below. Our front desk confirms your exact slot within 2 business hours."
+    },
+    {
+      "title": "Unhurried exam & clear quote",
+      "description": "We review digital scans together and share an itemized treatment plan before starting any procedure."
+    },
+    {
+      "title": "Comfortable care & easy follow-up",
+      "description": "Relax in a quiet private suite and leave with simple aftercare notes and automated recall reminders."
+    }
+  ],
+  "testimonials": []
+}

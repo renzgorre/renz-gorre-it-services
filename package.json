@@ -7,7 +7,8 @@
     "build": "next build",
     "lint": "eslint",
     "preview": "next build && wrangler dev",
-    "deploy": "next build && wrangler deploy"
+    "deploy": "next build && wrangler deploy",
+    "preview:resort": "node scripts/new-resort-preview.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

@@ -15,5 +15,15 @@
   "preview_urls": false,
   // Inquiries can only ever go to this address, which has to be verified under Email Routing
   "send_email": [{ "name": "EMAIL", "destination_address": "the.renzgorre@gmail.com" }],
+  // Daily visit totals (migrations/0001_counts.sql)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "renzgorre-site-counts",
+      "database_id": "e0c5ece9-6623-4579-9565-46121cc87c7e"
+    }
+  ],
+  // Mondays at 9:00 AM in the Philippines: the weekly summary email
+  "triggers": { "crons": ["0 1 * * MON"] },
   "observability": { "enabled": true }
 }

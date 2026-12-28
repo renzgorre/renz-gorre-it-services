@@ -19,6 +19,9 @@ export const primaryButton = `${button} bg-accent text-on-accent hover:bg-accent
 
 export const outlineButton = `${button} border border-fg/35 bg-page text-fg hover:border-fg`;
 
+export const inputClass =
+  "w-full rounded-md border border-fg/35 bg-page px-3.5 py-3 text-base text-fg outline-none transition-colors placeholder:text-fg/55 focus:border-accent focus:ring-1 focus:ring-accent";
+
 export const textLink =
   "font-medium text-fg underline decoration-fg/40 underline-offset-4 transition-colors hover:decoration-fg";
 

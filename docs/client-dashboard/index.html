@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client dashboard</title>
+<meta name="claude:search" content="A private client tracker for a small web studio. Add a client, set the price and due date, split the price into payments, and mark each one paid. Shows what is still to collect, what is late and what is due next, in a plain white layout with cobalt blue and orange. Also called a CRM, invoice tracker or project tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b0f2b);--ink:light-dark(#111a52,#eef0ff);--soft:light-dark(#5a6188,#a9b0da);
+--line:light-dark(#e1e4f0,#262c5c);--fill:light-dark(#f3f5fc,#141a42);--blue:light-dark(#0a1a9c,#8fa3ff);--on-blue:light-dark(#fff,#0b0f2b);
+--late:light-dark(#c2330a,#ff8a64);--late-fill:light-dark(#fff0eb,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:1060px;margin:auto;padding-inline:max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+h1,h2{margin:0;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:19px}h2{font-size:21px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:9px;border:1px solid var(--line);background:none;padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--ink)}
+.main{background:var(--blue);color:var(--on-blue);border-color:transparent}.main:hover{opacity:.9;border-color:transparent}
+.plain{border-color:transparent;color:var(--soft);padding-inline:10px}.plain:hover{color:var(--ink);border-color:transparent}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#total{padding-block:clamp(20px,5vw,52px) 26px}
+#total p{margin:0;color:var(--soft)}
+#sum{display:block;font-size:clamp(40px,10vw,84px);font-weight:750;font-stretch:112%;letter-spacing:-.045em;line-height:1.05;margin-top:4px;overflow-wrap:anywhere}
+#bar{display:flex;gap:3px;height:12px;margin-top:22px}
+#bar i{border-radius:3px;min-width:4px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 0}
+dt{color:var(--soft);font-size:14px;display:flex;align-items:center;gap:7px}
+dt i{width:10px;height:10px;border-radius:3px;flex:none}
+dd{margin:2px 0 0;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+section{padding-block:30px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}
+#next li{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding-block:10px}
+.when{font-weight:600}.when small,.what small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.late .when,.late .when small{color:var(--late)}
+.what{font-weight:600;overflow-wrap:anywhere}
+.amt{font-weight:700;text-align:right}
+.tabs{display:flex;gap:4px;align-items:center}
+.tabs button{border-color:transparent;color:var(--soft);padding-inline:12px}
+.tabs [aria-pressed=true]{background:var(--fill);color:var(--ink)}
+#find{width:100%;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:center;width:100%;padding:16px 0;border:0;border-radius:0;text-align:left;font-weight:400}
+.row:hover b{text-decoration:underline;text-underline-offset:4px}
+.row b{display:block;font-size:17px;overflow-wrap:anywhere}
+.row small{color:var(--soft);font-size:14px;display:block}
+.row .late{color:var(--late)}
+.track{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue)}
+#empty{background:var(--fill);border-radius:16px;padding:clamp(28px,6vw,64px);margin-block:10px 40px}
+#empty h2{font-size:clamp(30px,6vw,48px);max-width:14ch;letter-spacing:-.035em}
+#empty p{max-width:46ch;margin:14px 0 24px;color:var(--soft)}
+.note{color:var(--soft);padding-block:14px;margin:0}
+#warn{background:var(--late-fill);color:var(--late);padding:12px max(5vw,16px);margin:0;text-align:center}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(560px,100%);max-width:none;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#060a2899}
+form{padding:22px clamp(16px,5vw,30px) 0;min-height:100%;display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.wide{grid-column:1/-1}
+label{font-size:14px;font-weight:600;display:block}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;font-size:16px;font-weight:400;background:var(--bg);border:1px solid light-dark(#8e95b8,#59619a);border-radius:9px}
+textarea{resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);margin:0;flex:none}
+#pays{margin-top:28px}
+.pay{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;padding-block:14px;border-top:1px solid var(--line)}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.opts label{display:flex;gap:9px;align-items:center;min-height:44px}
+.opts button{margin-left:auto}
+#check{font-size:14px;color:var(--late);margin:8px 0}
+.foot{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);border-top:1px solid var(--line);padding-block:14px;margin-top:auto}
+.foot .main{margin-left:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100% - 32px)}
+#toast button{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+#next li{grid-template-columns:minmax(0,1fr) auto}
+#next .what{grid-row:1;grid-column:1}#next .amt{grid-row:1;grid-column:2}#next .when small{display:inline;margin-left:8px}
+.row{grid-template-columns:minmax(0,1fr) auto}.row .pays{grid-column:1/-1}.row .due{text-align:right}}
+</style>
+</head>
+<body>
+<p id="warn" role="status" hidden></p>
+<header><h1>Clients</h1><button class="main" id="add" disabled>Add client</button></header>
+<main>
+  <p class="note" id="loading">Loading your clients…</p>
+  <div id="empty" hidden>
+    <h2>Ready for your first client</h2>
+    <p>Pick what they are buying and the price, payments and due date fill themselves in. Change anything to match your quote.</p>
+    <button class="main" id="add2">Add your first client</button>
+  </div>
+  <div id="full" hidden>
+    <div id="total">
+      <p>Still to collect</p><strong id="sum"></strong>
+      <div id="bar" aria-hidden="true"></div>
+      <dl id="parts"></dl>
+    </div>
+    <section aria-labelledby="h-next">
+      <div class="head"><h2 id="h-next">Due next</h2></div>
+      <ul id="next"></ul>
+    </section>
+    <section aria-labelledby="h-all">
+      <div class="head"><h2 id="h-all">All clients</h2><div class="tabs" id="tabs" role="group" aria-label="Show"></div></div>
+      <input id="find" type="search" placeholder="Search" aria-label="Search clients" autocomplete="off">
+      <ul id="list"></ul>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="form" novalidate>
+    <h2 id="dlg-title"></h2>
+    <div class="grid">
+      <label class="wide">Client<input id="f-name" autocomplete="off"></label>
+      <label>What they are buying<select id="f-kind"></select></label>
+      <label>Stage<select id="f-stage"></select></label>
+      <label>Price<input id="f-price" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>Currency<select id="f-cur"><option value="PHP">₱ Peso</option><option value="USD">$ Dollar</option></select></label>
+      <label>Start<input id="f-start" type="date"></label>
+      <label>Project due<input id="f-due" type="date"></label>
+      <label class="wide">Email, phone or page<input id="f-contact" autocomplete="off"></label>
+      <label class="wide">Notes<textarea id="f-notes" rows="3"></textarea></label>
+    </div>
+    <div id="pays">
+      <div class="head"><h2>Payments</h2><button type="button" id="split">Split 50/50</button></div>
+      <div id="rows"></div>
+      <p id="check" role="status"></p>
+      <button type="button" id="more">Add payment</button>
+    </div>
+    <p id="err" class="note" role="alert" style="color:var(--late)"></p>
+    <div class="foot"><button type="button" class="plain" id="del">Delete</button><button type="button" id="cancel" style="margin-left:auto">Cancel</button><button class="main" style="margin-left:0">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+// Name, starting price in pesos and dollars, days to finish, billed monthly
+const KINDS = [
+  ['Business website', 15000, 350, 21], ['Online store', 30000, 700, 35], ['Booking or custom system', 45000, 900, 56],
+  ['Website redesign', 12000, 300, 14], ['Monthly care', 1500, 35, 0, true], ['Something else', 0, 0, 0],
+];
+const STAGES = ['Talking', 'Working', 'Finished'];
+const TABS = ['Current', 'Finished', 'All'];
+
+// Dates are plain local YYYY-MM-DD text
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+// The 31st becomes the last day of a shorter month
+const nextMonth = s => { const d = parse(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+const daysTo = s => Math.round((parse(s) - parse(today())) / 864e5);
+const showDate = s => parse(s).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', ...(s.slice(0, 4) === today().slice(0, 4) ? {} : { year: 'numeric' }) });
+const away = s => { const n = daysTo(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n < 0 ? `${-n} day${n === -1 ? '' : 's'} late` : `In ${n} days`; };
+
+const money = (n, cur) => (cur === 'USD' ? '$' : '₱') + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+// Pesos and dollars are never added together
+const sums = list => { const by = {}; for (const [n, cur] of list) by[cur] = (by[cur] || 0) + n; return by; };
+const both = by => ['PHP', 'USD'].filter(c => by[c]).map(c => money(by[c], c)).join(' + ') || money(0, by.USD === 0 ? 'USD' : 'PHP');
+
+let db = null, clients = [], loaded = false, tab = 'Current', draft = null, original = '', undo = null, toastTimer;
+
+const paysOf = c => Array.isArray(c.payments) ? c.payments : [];
+const allPays = () => clients.flatMap(c => paysOf(c).map(p => ({ ...p, c })));
+// Nothing is owed while a client is still only talking
+const owed = () => allPays().filter(p => !p.paid && p.c.stage !== 'Talking');
+
+function render() {
+  $('loading').hidden = loaded;
+  $('add').disabled = !loaded;
+  $('empty').hidden = !loaded || clients.length > 0;
+  $('full').hidden = !clients.length;
+  if (!clients.length) return;
+
+  const t = today(), open = owed(), month = t.slice(0, 7);
+  const parts = [
+    ['Late', open.filter(p => p.due && p.due < t), 'var(--late)'],
+    ['Next 30 days', open.filter(p => p.due && p.due >= t && daysTo(p.due) <= 30), 'var(--blue)'],
+    ['Later', open.filter(p => !p.due || daysTo(p.due) > 30), 'color-mix(in srgb,var(--blue) 35%,var(--bg))'],
+    ['Collected this month', allPays().filter(p => (p.paid || '').startsWith(month))],
+  ].map(([label, list, color]) => ({ label, color, by: sums(list.map(p => [p.amount, p.c.cur])) }));
+  $('sum').textContent = both(sums(open.map(p => [p.amount, p.c.cur])));
+  // The bar compares sizes only, so dollars are brought roughly in line with pesos
+  const size = by => (by.PHP || 0) + (by.USD || 0) * 50;
+  $('bar').innerHTML = parts.slice(0, 3).filter(p => size(p.by)).map(p => `<i style="flex:${size(p.by)};background:${p.color}"></i>`).join('') || '<i style="flex:1;background:var(--line)"></i>';
+  $('parts').innerHTML = parts.map(p => `<div><dt>${p.color ? `<i style="background:${p.color}"></i>` : ''}${p.label}</dt><dd>${both(p.by)}</dd></div>`).join('');
+
+  const next = [
+    ...open.filter(p => p.due).map(p => ({ due: p.due, c: p.c, what: p.label || 'Payment', amount: money(p.amount, p.c.cur), act: 'pay', pid: p.id, btn: 'Mark paid' })),
+    ...clients.filter(c => c.stage === 'Working' && c.due).map(c => ({ due: c.due, c, what: 'Project due', amount: '', act: 'finish', btn: 'Mark finished' })),
+  ].sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0).slice(0, 12);
+  $('next').innerHTML = next.map(n => `<li class="${n.due < t ? 'late' : ''}"><span class="when">${esc(showDate(n.due))}<small>${away(n.due)}</small></span><span class="what">${esc(n.c.name)}<small>${esc(n.what)}</small></span><span class="amt">${n.amount}</span><button data-act="${n.act}" data-id="${esc(n.c.id)}" data-pid="${esc(n.pid)}">${n.btn}</button></li>`).join('') || '<li><p class="note">Nothing is due. Dates you add to a client show up here.</p></li>';
+
+  $('tabs').innerHTML = TABS.map(x => `<button aria-pressed="${x === tab}">${x}</button>`).join('');
+  $('find').hidden = clients.length < 6;
+  const q = $('find').value.trim().toLowerCase();
+  const shown = clients
+    .filter(c => tab === 'All' || (c.stage === 'Finished') === (tab === 'Finished'))
+    .filter(c => !q || [c.name, c.kind, c.contact, c.notes].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (a.due || '9').localeCompare(b.due || '9') || a.name.localeCompare(b.name));
+  $('list').innerHTML = shown.map(c => {
+    const pays = paysOf(c), all = pays.reduce((s, p) => s + p.amount, 0) || c.price || 0, got = pays.reduce((s, p) => s + (p.paid ? p.amount : 0), 0);
+    const late = c.stage === 'Working' && c.due && c.due < t;
+    return `<li><button class="row" data-act="edit" data-id="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></span><span class="due">${esc(c.stage)}<small class="${late ? 'late' : ''}">${c.due ? 'Due ' + esc(showDate(c.due)) : 'No due date'}</small></span><span class="pays"><span class="track"><i style="width:${all ? Math.min(100, got / all * 100) : 0}%"></i></span><small>${money(got, c.cur)} of ${money(all, c.cur)} paid</small></span></button></li>`;
+  }).join('') || `<li><p class="note">${q ? 'No client matches that search.' : 'No clients here yet.'}</p></li>`;
+}
+
+// Saving
+const warn = text => { $('warn').textContent = text; $('warn').hidden = !text; };
+async function write(id, data) {
+  if (!db) throw new Error('offline');
+  const ref = db.doc('clients/' + id);
+  await (data ? ref.set(data) : ref.delete());
+}
+const strip = ({ id, ...data }) => JSON.parse(JSON.stringify(data));
+function toast(text, back) {
+  clearTimeout(toastTimer);
+  undo = back;
+  $('toast').firstElementChild.textContent = text;
+  $('toast').lastElementChild.hidden = !back;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 8000);
+}
+async function change(id, data, text) {
+  const before = clients.find(c => c.id === id);
+  try {
+    await write(id, data);
+    toast(text, () => change(id, before ? strip(before) : null, 'Undone'));
+    return true;
+  } catch {
+    toast('Not saved. Check your connection and try again.');
+    return false;
+  }
+}
+function pay(client, pid) {
+  const c = strip(client);
+  const p = c.payments.find(x => x.id === pid);
+  if (!p || p.paid) return;
+  p.paid = today();
+  if (p.monthly) c.payments.push({ ...p, id: uid(), paid: '', due: nextMonth(p.due || today()) });
+  change(client.id, c, p.monthly ? 'Paid. Next month is added.' : 'Marked as paid');
+}
+
+// The form
+$('f-kind').innerHTML = KINDS.map(k => `<option>${k[0]}</option>`).join('');
+$('f-stage').innerHTML = STAGES.map(s => `<option>${s}</option>`).join('');
+const FIELDS = { name: 'f-name', kind: 'f-kind', stage: 'f-stage', price: 'f-price', cur: 'f-cur', start: 'f-start', due: 'f-due', contact: 'f-contact', notes: 'f-notes' };
+
+const half = d => {
+  const first = Math.ceil(d.price / 2);
+  return [
+    { id: uid(), label: 'Kickoff', amount: first, due: d.start, paid: '', monthly: false },
+    { id: uid(), label: 'Launch', amount: d.price - first, due: d.due, paid: '', monthly: false },
+  ];
+};
+function preset() {
+  const [, php, usd, days, monthly] = KINDS.find(k => k[0] === draft.kind);
+  draft.price = draft.cur === 'USD' ? usd : php;
+  draft.due = days ? addDays(draft.start || today(), days) : '';
+  draft.payments = monthly ? [{ id: uid(), label: 'Monthly care', amount: draft.price, due: draft.start, paid: '', monthly: true }] : draft.price ? half(draft) : [];
+  fill();
+}
+function fill() {
+  for (const [k, id] of Object.entries(FIELDS)) $(id).value = draft[k] ?? '';
+  $('dlg-title').textContent = draft.id ? 'Edit client' : 'New client';
+  $('del').hidden = !draft.id;
+  fillRows();
+}
+function fillRows() {
+  $('rows').innerHTML = draft.payments.map((p, i) => `<div class="pay" data-i="${i}">
+    <label>For<input id="p${i}-label" data-k="label" value="${esc(p.label)}" autocomplete="off"></label>
+    <label>Amount<input id="p${i}-amount" data-k="amount" type="number" inputmode="decimal" min="0" step="any" value="${esc(p.amount)}"></label>
+    <label>Due<input id="p${i}-due" data-k="due" type="date" value="${esc(p.due)}"></label>
+    <label>Paid on<input id="p${i}-paid" data-k="paid" type="date" value="${esc(p.paid)}"></label>
+    <div class="opts"><label><input id="p${i}-monthly" data-k="monthly" type="checkbox" ${p.monthly ? 'checked' : ''}>Every month</label><button type="button" class="plain" data-drop="${i}">Remove</button></div></div>`).join('');
+  check();
+}
+function check() {
+  const once = draft.payments.filter(p => !p.monthly), total = once.reduce((s, p) => s + (+p.amount || 0), 0), gap = (+draft.price || 0) - total;
+  $('check').textContent = once.length && Math.abs(gap) > .004 ? `The payments add up to ${money(total, draft.cur)}, which is ${money(Math.abs(gap), draft.cur)} ${gap > 0 ? 'less' : 'more'} than the price.` : '';
+}
+function edit(client) {
+  if (client) {
+    draft = { price: 0, cur: 'PHP', start: '', due: '', contact: '', notes: '', ...JSON.parse(JSON.stringify(client)) };
+    draft.payments = paysOf(draft);
+  } else draft = { id: '', name: '', kind: KINDS[0][0], stage: 'Working', price: 0, cur: 'PHP', start: today(), due: '', contact: '', notes: '', payments: [] };
+  $('err').textContent = '';
+  if (client) fill(); else preset();
+  original = JSON.stringify(draft);
+  $('dlg').showModal();
+  $('dlg').scrollTop = 0;
+  if (!client) $('f-name').focus();
+}
+function close() { draft = null; $('dlg').close(); }
+
+$('form').addEventListener('input', e => {
+  const key = Object.keys(FIELDS).find(k => FIELDS[k] === e.target.id), row = e.target.closest('.pay');
+  if (key) {
+    draft[key] = key === 'price' ? +e.target.value || 0 : e.target.value;
+    // Choosing what they buy fills in the rest, but only for a new client with nothing paid
+    if ((key === 'kind' || key === 'cur') && !draft.id && !draft.payments.some(p => p.paid)) preset();
+    check();
+  } else if (row) {
+    const p = draft.payments[row.dataset.i], k = e.target.dataset.k;
+    p[k] = k === 'monthly' ? e.target.checked : k === 'amount' ? +e.target.value || 0 : e.target.value;
+    check();
+  }
+});
+$('rows').addEventListener('click', e => { const i = e.target.dataset.drop; if (i !== undefined) { draft.payments.splice(i, 1); fillRows(); } });
+$('more').onclick = () => { draft.payments.push({ id: uid(), label: '', amount: 0, due: '', paid: '', monthly: false }); fillRows(); $(`p${draft.payments.length - 1}-label`).focus(); };
+$('split').onclick = () => {
+  if (draft.payments.some(p => p.paid)) return void ($('err').textContent = 'A payment is already marked as paid, so change the amounts by hand.');
+  draft.payments = [...half(draft), ...draft.payments.filter(p => p.monthly)];
+  fillRows();
+};
+let saving = false;
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (saving) return;
+  if (!draft.name.trim()) { $('err').textContent = 'Add the client’s name first.'; $('f-name').focus(); return; }
+  saving = true;
+  const id = draft.id || uid();
+  const ok = await change(id, { ...strip(draft), name: draft.name.trim() }, draft.id ? 'Saved' : 'Client added');
+  saving = false;
+  if (ok) close(); else $('err').textContent = 'Not saved. Check your connection and try again.';
+});
+$('del').onclick = async () => { if (await change(draft.id, null, 'Client deleted')) close(); };
+// Leaving with unsaved changes asks once, on the button itself
+let sure = false;
+const leave = () => {
+  if (sure || JSON.stringify(draft) === original) { sure = false; $('cancel').textContent = 'Cancel'; return close(); }
+  sure = true; $('cancel').textContent = 'Discard changes?';
+  setTimeout(() => { sure = false; $('cancel').textContent = 'Cancel'; }, 4000);
+};
+$('cancel').onclick = leave;
+$('dlg').addEventListener('cancel', e => { e.preventDefault(); leave(); });
+
+$('add').onclick = $('add2').onclick = () => edit();
+$('toast').lastElementChild.onclick = () => { $('toast').hidden = true; undo?.(); };
+$('find').oninput = render;
+$('tabs').onclick = e => { if (e.target.closest('button')) { tab = e.target.textContent; render(); } };
+$('full').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'), c = b && clients.find(x => x.id === b.dataset.id);
+  if (!c) return;
+  if (b.dataset.act === 'edit') edit(c);
+  if (b.dataset.act === 'pay') pay(c, b.dataset.pid);
+  if (b.dataset.act === 'finish') change(c.id, { ...strip(c), stage: 'Finished' }, 'Marked as finished');
+});
+// A page left open overnight moves on to the new day
+let shownDay = today();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && shownDay !== today()) { shownDay = today(); render(); } });
+
+function start(saved) {
+  if (saved?.draft) { draft = saved.draft; original = saved.original; fill(); $('dlg').showModal(); }
+  if (saved?.tab) tab = saved.tab;
+}
+window.claude?.hot?.snapshot(() => ({ draft, original, tab }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+
+(async () => {
+  const slow = setTimeout(() => warn('Your clients are taking a while to load. Check your connection.'), 10000);
+  db = await window.claude?.use?.('db') ?? null;
+  if (!db) { clearTimeout(slow); $('loading').hidden = true; return warn('Your clients can’t be reached here. Open this page on claude.ai while signed in.'); }
+  db.collection('clients').onSnapshot(snap => {
+    clients = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    // An empty copy from an earlier visit does not mean there is nothing saved
+    if (!snap.metadata.fromCache || clients.length) loaded = true;
+    if (!snap.metadata.fromCache) { clearTimeout(slow); warn(''); }
+    render();
+  }, () => { clearTimeout(slow); $('loading').hidden = true; warn('The connection to your clients was lost. Reload the page to see the latest.'); });
+})();
+}
+</script>
+</body>
+</html>

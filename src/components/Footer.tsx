@@ -1,13 +1,15 @@
+import Link from "next/link";
 import { PROJECTS, SERVICES, SITE_CONFIG } from "@/data/site-config";
 import { BrandLogo } from "./Navbar";
 
 const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#portfolio" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Work", href: "/#portfolio" },
+  { label: "About", href: "/#about" },
+  { label: "For Resorts", href: "/resort-websites" },
+  { label: "For Agencies", href: "/agency-partners" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const linkClass = "text-sm text-fg/75 transition-colors hover:text-fg";
@@ -37,9 +39,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {NAV.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={linkClass}>
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -50,9 +52,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
-                  <a href="#services" className={linkClass}>
+                  <Link href="/#services" className={linkClass}>
                     {service.shortTitle}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -63,9 +65,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {PROJECTS.map((project) => (
                 <li key={project.id}>
-                  <a href={`#work-${project.id}`} className={linkClass}>
+                  <Link href={`/#work-${project.id}`} className={linkClass}>
                     {project.shortTitle ?? project.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

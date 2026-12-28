@@ -27,7 +27,13 @@ export function BusinessDetails() {
         telephone: SITE_CONFIG.phoneHref.replace("tel:", ""),
         founder: { "@type": "Person", name: SITE_CONFIG.founder },
         address: { "@type": "PostalAddress", ...SITE_CONFIG.address },
-        areaServed: { "@type": "Country", name: "Philippines" },
+        areaServed: [
+          { "@type": "Country", name: "Philippines" },
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "Singapore" },
+          { "@type": "Country", name: "United States" },
+          { "@type": "Country", name: "United Kingdom" },
+        ],
         openingHoursSpecification: { "@type": "OpeningHoursSpecification", ...SITE_CONFIG.openingHours },
         hasOfferCatalog: {
           "@type": "OfferCatalog",

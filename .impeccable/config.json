@@ -1,0 +1,47 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-27T19:45:54.180Z",
+        "reason": "agent: HTML email needs a system font; web fonts do not render reliably in Gmail"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "email/email-template.html"
+        ],
+        "createdAt": "2026-12-27T19:45:54.405Z",
+        "reason": "agent: email header and footer are intentionally full-bleed; table cells carry 22-32px padding"
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-27T19:47:32.183Z",
+        "reason": "agent: Mona Sans is the site's brand font (src/app/layout.tsx); user asked for the email to match the site design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/client-dashboard/index.html"
+        ],
+        "createdAt": "2026-12-28T00:20:35.890Z",
+        "reason": "agent: the dialog has no padding because the form inside it carries 22px top and 16-30px side padding"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/client-dashboard/index.html"
+        ],
+        "createdAt": "2026-12-28T00:20:36.058Z",
+        "reason": "agent: the dominant step is the 40-84px total in an output element, then 21px headings and 16px body"
+      }
+    ]
+  }
+}

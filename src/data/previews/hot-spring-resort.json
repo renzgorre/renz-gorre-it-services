@@ -1,0 +1,26 @@
+{
+  "slug": "hot-spring-resort",
+  "businessName": "Villa Halimbawa",
+  "industry": "resort",
+  "tagline": "Your own hot spring pool, for the whole barkada.",
+  "subheadline": "One group at a time. Check your date, see the full price, and send your booking in a minute.",
+  "location": "Pansol, Calamba, Laguna",
+  "phone": "+63 900 000 0000",
+  "includedGuests": 15,
+  "maxGuests": 30,
+  "extraGuestFee": 250,
+  "stays": [
+    { "id": "day", "name": "Day tour", "hours": "8 AM to 5 PM", "weekday": 8000, "weekend": 10000 },
+    { "id": "night", "name": "Overnight", "hours": "7 PM to 6 AM", "weekday": 9000, "weekend": 12000 },
+    { "id": "full", "name": "22 hours", "hours": "8 AM to 6 AM", "weekday": 15000, "weekend": 19000 }
+  ],
+  "amenities": [
+    { "title": "Hot spring pool", "detail": "Adult pool and kiddie pool, refilled for every group" },
+    { "title": "4 air-conditioned rooms", "detail": "Beds for 15, with extra mattresses on request" },
+    { "title": "Videoke until 10 PM", "detail": "Included, with a covered area by the pool" },
+    { "title": "Kitchen and grill", "detail": "Bring your own food, with no corkage" },
+    { "title": "Parking for 6 cars", "detail": "Inside the gate, and vans can fit" },
+    { "title": "Caretaker on site", "detail": "Someone to help from check-in to check-out" }
+  ],
+  "isConceptDemo": true
+}
